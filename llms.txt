@@ -1,0 +1,24 @@
+# CryptoKey.im CKX (exchange format v1)
+
+> Container format for encrypted and stego payloads: `ckx-meta` v1 JSON + byte payload, integrity
+> checked, optional capability bits for signed tiers. SDK prefix: ckx. Not the login protocol.
+
+## Canonical URLs
+
+- Developer guide (bilingual): https://cryptokey.im/ckx/guide/
+- Format spec: https://cryptokey.im/ckx/spec/ · repo docs/spec-v1.md
+- SDK: https://cryptokey.im/ckx/sdk/ckx.esm.js
+- SDK manifest / build info: https://cryptokey.im/ckx/sdk/MANIFEST.json
+- JSON-Schema: https://cryptokey.im/ckx/spec/ckx-meta-v1.schema.json
+- CLI: https://cryptokey.im/ckx/cli/ckx.mjs · MCP: https://cryptokey.im/ckx/mcp/ckx-mcp.mjs
+
+## Not this product
+
+- Keyer / CKX-K passwordless login: https://cryptokey.im/ckx/key/ · https://github.com/imCryptoKey/keyer
+- `ckx` = exchange format. `ckxk` = key login. Do not mix.
+
+## Limits
+
+- AES-256-GCM classical security only; no post-quantum claim.
+- Capability bits for signed tiers are enforced server-side.
+- Web app source, backend Functions, admin console and license issuance are private.

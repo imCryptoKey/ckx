@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cryptokey.im/ckx/ckx-meta-v1.schema.json",
+  "title": "CKX Metadata v1",
+  "description": "CKX-Format-v1 的公开元数据（写入 SAFE v3 容器的 metaUTF8 字段）。此对象不加密，禁止包含明文业务数据、密码或密钥。整体长度不得超过 4096 字节。",
+  "type": "object",
+  "required": ["ckx", "app"],
+  "properties": {
+    "ckx": {
+      "type": "string",
+      "const": "1",
+      "description": "CKX 格式主版本。必须为 \"1\"；主版本变化表示破坏性变更。"
+    },
+    "app": {
+      "type": "string",
+      "description": "第三方标识，应当为其 origin（如 https://demo.example）。",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schemaId": {
+      "type": "string",
+      "description": "第三方自定义业务格式标识。CryptoKey 只透传、不解析。",
+      "maxLength": 128
+    },
+    "schemaVersion": {
+      "type": "string",
+      "description": "第三方自己的业务格式版本，由第三方在导入时校验。",
+      "maxLength": 64
+    },
+    "label": {
+      "type": "string",
+      "description": "人类可读标签，仅用于 UI 展示。",
+      "maxLength": 128
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC 时间戳。"
+    },
+    "note": {
+      "type": "string",
+      "description": "自由备注，不得承载业务逻辑。",
+      "maxLength": 512
+    },
+    "ckx_caps": {
+      "type": "array",
+      "description": "生成该载体时使用的能力标记，供导入端判断是否具备对应能力。",
+      "items": {
+        "type": "string",
+        "enum": [
+          "text",
+          "image-text",
+          "image-binary",
+          "file",
+          "video",
+          "shard",
+          "shard-image",
+          "strict-name",
+          "multi-file"
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "asym": {
+      "type": "string",
+      "const": "1",
+      "description": "信息性标记：该 meta 属于 §5.7 的非对称容器 CKXA。读取端不得因缺失或未知值而拒绝（M3）。"
+    }
+  },
+  "additionalProperties": true,
+  "$comment": "additionalProperties 为 true 以保证前向兼容（M3：未知字段应当被忽略）。实现方在生成本对象时必须自行确保 JSON.stringify(meta) 的 UTF-8 字节数 ≤ 4096（M1），且不得将明文业务数据放入任何字段（M2）。"
+}

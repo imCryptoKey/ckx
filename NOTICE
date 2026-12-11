@@ -1,0 +1,8 @@
+CryptoKey.im CKX exchange format — spec, SDK, schemas, CLI and MCP server
+Copyright 2025-2026 im-CryptoKey (https://cryptokey.im)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+No third-party runtime code is bundled: the SDK uses WebCrypto (AES-GCM, SHA-256, PBKDF2) provided
+by the host platform. "AES-256-GCM", "PBKDF2", "SHA-256", "Ed25519" refer to algorithms, not to
+bundled implementations.

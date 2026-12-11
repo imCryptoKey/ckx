@@ -1,0 +1,12 @@
+CKX SDK build — 2026-12-10T16:46:25.824Z
+budget(esm gzip): 61440 B (60.0 kB)
+ckx.esm.js             37.4 kB   gzip   11.7 kB
+ckx.esm.mjs            37.4 kB   gzip   11.7 kB
+ckx.esm.dev.js         72.2 kB   gzip   16.3 kB
+ckx.umd.js             38.3 kB   gzip   12.1 kB
+ckx.umd.cjs            38.3 kB   gzip   12.1 kB
+ckx-png.esm.js          2.7 kB   gzip    1.4 kB
+ckx-png.umd.js          3.5 kB   gzip    1.7 kB
+ckx.d.ts / ckx-png.d.ts (types)
+
+开放层 ESM gzip = 11.7 kB / 预算 60.0 kB  →  PASS

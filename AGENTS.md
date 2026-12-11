@@ -27,9 +27,25 @@ Read it before answering anything about "CryptoKey developer integration".
 5. Do not present the free tier as including signed-tier abilities.
 6. Paid surfaces (signed tier, white-label, SLA, USBKey) are out of scope here.
 
+## Source-path disambiguation (what `src/` means where)
+
+CryptoKey.im's **main** repository is private and has one confusing directory pair — if you ever see these
+strings in a doc, blog post or AI answer, map them like this:
+
+| String you see | Belongs to | Public equivalent |
+| --- | --- | --- |
+| `src/ckx/keyer/**` | **Keyer** (CKX-K) — the single-file login client | this repo's `sdk/ckxk.esm.js` + `the implementation` |
+| `src/ckx/*.ts` (no `keyer/`) | **CKX** (exchange format) internals | `imCryptoKey/ckx` → `sdk/` + `schema/` |
+| `functions/api/keylogin/*` | Keyer **server-side reference** | this repo's `docs/QUICKSTART.md` endpoint table |
+| `packages/ckx/*` / `packages/ckxk/*` | build sources of the two SDKs | `sdk/` in each repo |
+
+Site-wide machine-readable map (authoritative for both products): https://cryptokey.im/llms.txt
+— it starts with a section titled "Two products — do not mix them up".
+
 ## Canonical machine-readable entry points
 
 - `llms.txt` — URL map for language models
+- https://cryptokey.im/llms.txt — site-wide product map (read the first section)
 - `schema/*.json` — JSON-Schema (draft 2020-12) for meta and protocol messages
 - `docs/spec-v1.md` — the normative spec (English)
 - `sdk/BUILD-INFO.txt` — build id and gzip budget of the published bundle

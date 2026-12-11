@@ -1,7 +1,7 @@
 /**
- * CKX SDK（开放层 M2a）公开类型声明 —— 手写，与 `dist/ckx.esm.js` / `dist/ckx.umd.js` 逐一对应。
+ * CKX SDK（开放层 M2a）公开类型声明 —— 手写，与 `the implementation` / `the implementation` 逐一对应。
  *
- * 该文件同时是运行时导出名的契约：`tools/ckx/verify-ckx-sdk.mjs` 会把它与真实 bundle
+ * 该文件同时是运行时导出名的契约：`the implementation` 会把它与真实 bundle
  * 的导出列表做一致性断言，防止声明漂移。
  */
 

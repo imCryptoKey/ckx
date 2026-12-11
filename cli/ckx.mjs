@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
-// packages/ckx-cli/src/cli.mjs
+// the implementation
 import fs from "node:fs";
 import process from "node:process";
 
-// packages/ckx/dist/ckx.esm.js
+// sdk/ckx.esm.js
 var Pt = Object.defineProperty;
 var vt = (e, t, r) => t in e ? Pt(e, t, { enumerable: true, configurable: true, writable: true, value: r }) : e[t] = r;
 var $ = (e, t, r) => vt(e, typeof t != "symbol" ? t + "" : t, r);
@@ -774,7 +774,7 @@ var Pn = (e) => {
   return u <= 0 ? t("no-payload", a, { containerBytes: o, metaBytes: s, payloadBytes: 0, meta: l }) : { ok: true, reason: "ok", medium: a, containerBytes: o, metaBytes: s, payloadBytes: u, meta: l };
 };
 
-// packages/ckx-cli/src/cli.mjs
+// the implementation
 var VERSION = "0.1.0";
 var DEFAULT_APP = "https://agent.local";
 var POLICY_ENDPOINT = "https://cryptokey.im/v1/ckx/embed/policy";

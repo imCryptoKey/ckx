@@ -1,7 +1,7 @@
 # CKX v1 — Carrier Capacity Table (informative)
 
-> Generator: `tools/ckx/gen-ckx-assets.ts` (pure math derivation, reproducible)
-> Formula sources: `src/utils/steganography.ts:27-67` (1 bit/channel, **R/G/B only**, Alpha forced to 255), `src/utils/binaryStego.ts:12-16`
+> Generator: `the implementation` (pure math derivation, reproducible)
+> Formula sources: `the implementation` (1 bit/channel, **R/G/B only**, Alpha forced to 255), `the implementation`
 
 ## 1. Capacity Formulas (Normative)
 
@@ -43,7 +43,7 @@
 5. The video carrier is a **trailer append** (not steganography inside the bitstream):
    `[video ‖ payload ‖ CKVIDEOVAULT(12B) ‖ len(uint64 LE,8B)]`, the trailer being a fixed **20 B** (magic 12 + len 8) →
    total length `= video bytes + container bytes + 20` (container = `41 + metaLen + payloadLen + 16`).
-   The open-tier pure-JS implementation is `src/ckx/videoCarrier.ts`; the SDK exposes `encryptToVideo` / `decryptFromVideo`.
+   The open-tier pure-JS implementation is `the implementation`; the SDK exposes `encryptToVideo` / `decryptFromVideo`.
    Any transcoding/segmentation/platform processing loses it → the original file MUST be transferred directly, and the UI
    needs a second confirmation.
 6. Sharding (`shard`) needs headroom for inflation: shares are hex strings, **per share ≈ container × 2.67**, total output
@@ -56,7 +56,7 @@
 the site's `splitJS`) → `id-hex` per share → output as text (`.txt`) or image (PNG text LSB). Because of hex encoding,
 **each share ≈ container × 2.67**.
 
-> Since R15, embed uses `splitShares` from `src/ckx/ckxShamir.ts` instead of the former `splitJS`: coefficients are flattened
+> Since R15, embed uses `splitShares` from `the implementation` instead of the former `splitJS`: coefficients are flattened
 > into a single `Uint8Array`, avoiding "one small array per secret byte" (the former implementation already approached
 > ~274 MB of JS heap with a 512 KiB container). **GF(2^8) / payload format unchanged**; shares are still combined by the
 > existing `combineJS`, so they interoperate with old shares.

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
-// packages/ckx-mcp/src/mcp.mjs
+// the implementation
 import readline from "node:readline";
 import fs from "node:fs";
 
-// packages/ckx/dist/ckx.esm.js
+// sdk/ckx.esm.js
 var Pt = Object.defineProperty;
 var vt = (e, t, r) => t in e ? Pt(e, t, { enumerable: true, configurable: true, writable: true, value: r }) : e[t] = r;
 var $ = (e, t, r) => vt(e, typeof t != "symbol" ? t + "" : t, r);
@@ -734,7 +734,7 @@ var Pn = (e) => {
   return u <= 0 ? t("no-payload", a, { containerBytes: o, metaBytes: s, payloadBytes: 0, meta: l }) : { ok: true, reason: "ok", medium: a, containerBytes: o, metaBytes: s, payloadBytes: u, meta: l };
 };
 
-// packages/ckx-mcp/src/mcp.mjs
+// the implementation
 var PROTOCOL_VERSION = "2024-11-05";
 var SERVER_INFO = { name: "ckx-mcp", version: "0.1.0" };
 var resolveSdkVersion = () => {

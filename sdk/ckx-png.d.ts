@@ -1,4 +1,4 @@
-/** CKX SDK 可选浏览器 helper（canvas）—— 与 `dist/ckx-png.esm.js` 对应。仅浏览器可用。 */
+/** CKX SDK 可选浏览器 helper（canvas）—— 与 `the implementation` 对应。仅浏览器可用。 */
 
 import type { CkxImageData } from './ckx';
 

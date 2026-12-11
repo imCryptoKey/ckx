@@ -3,8 +3,8 @@
 > Status: **Draft v1 (normative)**
 > Date: 2026-09-23 ｜ Reference implementation: CryptoKey.im v1.6.6 (git HEAD `bfba1166`)
 > Companion files: `ckx-meta-v1.schema.json` (metadata schema), `test-vectors-v1.json` (versioned test vectors, **immutable**; `test-vectors.json` is an alias for the current version), `capacity-table.md` (capacity table)
-> Generator: `tools/ckx/gen-ckx-assets.ts` (`npx tsx tools/ckx/gen-ckx-assets.ts`)
-> **Public hosting**: https://cryptokey.im/ckx/spec/ (rendered by `tools/ckx/build-spec.mjs`; capacity table → `/ckx/spec/capacity-table.html`)
+> Generator: `the implementation` (`npx tsx the implementation`)
+> **Public hosting**: https://cryptokey.im/ckx/spec/ (rendered by `the implementation`; capacity table → `/ckx/spec/capacity-table.html`)
 > Design master document (non-normative): `../第三方接入_密钥导入导出服务_落地方案_2026-09-23.md` (**internal document, not publicly hosted**)
 
 The keywords "**MUST**", "**MUST NOT**", "**SHOULD**" and "**MAY**" in this document are normative terms (MUST / MUST NOT / SHOULD / MAY).
@@ -182,9 +182,9 @@ trailer = "CKVIDEOVAULT"(12 B ASCII) ‖ payloadLength(uint64 LE, 8 B)   // fixe
 - The writer `MUST` reject `len = 0`; the reader `MUST` validate the magic with the last 20 bytes and `MUST` satisfy
   `0 < len ≤ total − 20`. `len` is read as an unsigned 64-bit value, and the bounds comparison `MUST` be done
   under BigInt / without precision loss (MUST NOT round through `Number()` and then compare).
-- The trailer is **byte-for-byte isomorphic** (`MUST`) with the JS fallback in the site's `src/utils/videoStego.ts`
+- The trailer is **byte-for-byte isomorphic** (`MUST`) with the JS fallback in the site's `the implementation`
   and the WASM `create_video_trailer_wasm` / `parse_video_trailer_wasm`. The open-tier pure-JS implementation is
-  `src/ckx/videoCarrier.ts` (zero WASM); the SDK exposes `encryptToVideo` / `decryptFromVideo` plus the pure
+  `the implementation` (zero WASM); the SDK exposes `encryptToVideo` / `decryptFromVideo` plus the pure
   trailer functions `attachVideoTrailer` / `detachVideoTrailer` / `hasVideoTrailer`.
 - ⚠️ Any transcoding/segmentation/platform processing loses the trailer → integrators **MUST** provide a
   "danger warning + second confirmation", and **MUST NOT** use this medium in "send to someone else" scenarios.
@@ -192,7 +192,7 @@ trailer = "CKVIDEOVAULT"(12 B ASCII) ‖ payloadLength(uint64 LE, 8 B)   // fixe
 ### 5.6 Medium F: Shard Set (with strict matching switch)
 
 - **Default**: `useStrictFilename = false` (**decided**, see master plan §3.5); renaming by third-party users **does not affect decryption**.
-- If a third party **explicitly** enables strict matching, the v2 rules **MUST** be satisfied (`src/utils/stegoV2.ts:115-183,254-274`):
+- If a third party **explicitly** enables strict matching, the v2 rules **MUST** be satisfied (`the implementation,254-274`):
   - filename `{setName}-share-{index}.png`, with `index` starting at **1** and contiguous;
   - set-name canonicalization = `String(s).normalize('NFC').toLowerCase()`;
   - envelope `CKV2|1|base64(salt16‖iv12‖ct‖tag16)`;
@@ -312,7 +312,7 @@ Values (`MAY` be extended): `text`, `image-text`, `image-binary`, `file`, `video
   `canonicalizeSetName(name) = String(name).normalize('NFC').toLowerCase()`; this `secret` is folded into
   `keyMaterial = SHA-256(password) ‖ SHA-256(secret)` per §3.1.
   ⚠️ CKX uses its own domain **`CKXF|fn|`**, which **deliberately does not interoperate bit-for-bit** with the site's
-  **`CKV2|fn|`** in `src/utils/stegoV2.ts` (§5.6) (spec frozen, do not mix them).
+  **`CKV2|fn|`** in `the implementation` (§5.6) (spec frozen, do not mix them).
 - **Backward compatibility (normative)**: when a reader encounters an **older container without** the `strict-name`
   marker, it **MUST** treat it as normal mode, i.e. `secret = undefined` (no filename domain folded in), so that old
   containers remain decryptable.
@@ -365,15 +365,15 @@ marker and constitutes no server-side enforcement (§6.3).
 | Error code | Trigger condition | Corresponding implementation |
 |---|---|---|
 | `CKX_NO_CARRIER` | **Not a CKX carrier**: no carrier provided / empty carrier / not even the frame magic is recognizable | integration layer |
-| `CKX_PAYLOAD_TOO_LARGE` | Exceeds the medium capacity | `steganography.ts:39-43`, `binaryStego.ts:44-47` |
+| `CKX_PAYLOAD_TOO_LARGE` | Exceeds the medium capacity | `the implementation`, `the implementation` |
 | `CKX_UNSUPPORTED_FORMAT_VERSION` | `meta.ckx` or the container/envelope version is unsupported | `UNSUPPORTED_V2_VERSION` |
-| `CKX_WRONG_PASSWORD` | **Authentication failure**: verification fails after entering AES-GCM (**cannot** distinguish wrong password / tampering / wrong set name) | `WRONG_PASSWORD_OR_FILENAME` (`stegoV2.ts:423`) |
+| `CKX_WRONG_PASSWORD` | **Authentication failure**: verification fails after entering AES-GCM (**cannot** distinguish wrong password / tampering / wrong set name) | `WRONG_PASSWORD_OR_FILENAME` (`the implementation`) |
 | `CKX_PASSWORD_REQUIRED` | Password is empty | `PASSWORD_REQUIRED` |
 | `CKX_RENAMED_CARRIER` | Under strict matching the filename does not match the shard index | `RENAMED_SHARD` |
 | `CKX_SET_NAME_MISMATCH` | Under strict matching no set name was provided / shard set names are inconsistent | `SET_NAME_MISMATCH`, `ckxEnvelope` strict matching with missing filename |
 | `CKX_SCHEMA_MISMATCH` | `meta.schemaId` ≠ the third party's expected value | integration layer |
 | `CKX_CAPABILITY_REQUIRED` | A contract capability is required | integration layer |
-| `CKX_CARRIER_DAMAGED` | **Carrier damaged**: the frame is recognizable but structurally invalid (length/checksum/truncation), decided **before decryption** | `stegoIntegrity.ts:46,49` |
+| `CKX_CARRIER_DAMAGED` | **Carrier damaged**: the frame is recognizable but structurally invalid (length/checksum/truncation), decided **before decryption** | `the implementation,49` |
 | `CKX_TIMEOUT` | `/embed` interaction timeout (120 s) | integration layer |
 
 **Three-way distinction (normative)**: "not a CKX carrier" `CKX_NO_CARRIER` / "carrier damaged" `CKX_CARRIER_DAMAGED` /
@@ -456,23 +456,23 @@ Vectors included:
 
 | CKX element | Implementation |
 |---|---|
-| Container encrypt/decrypt/read meta | `src/utils/fileCrypto.ts:221-295`, `:323-430`, `:297-320` |
-| Container constants | `fileCrypto.ts:215-219` (`SAFE`/v2/v3/600000/100000) |
-| KDF | `fileCrypto.ts:75-108` |
-| `STEG` text LSB | `src/utils/steganography.ts:7-25,27-67,87-140` |
-| `IMGV` binary | `src/utils/binaryStego.ts:9-16,19,105` |
-| `CKV2` envelope and strict matching | `src/utils/stegoV2.ts:32-53,115-183,254-274,302-381` |
-| Integrity | `src/utils/stegoIntegrity.ts:46,49` |
-| Video trailer | `src/utils/videoStego.ts:5-33,35-76` |
-| Sharding N-of-N | `fileCrypto.ts:432-479` |
-| Video/image UI generation | `src/components/stego/ImageStego.tsx:338-351,391-402` |
-| **CKX M1 integration page (open tier)** | `src/ckx/{main,params,ckxEnvelope,carrier,png,errors,messages}.ts` + `ckx/index.html` (bundler `tools/ckx/build-page.mjs`) |
-| **Medium G: asymmetric container `CKXA`** | `src/ckx/ckxAsym.ts` (WebCrypto `X25519`/`HKDF`/`AES-GCM`; SDK facade `packages/ckx/src/index.ts`; verification `tools/ckx/verify-ckx-asym.mjs`) |
+| Container encrypt/decrypt/read meta | `the implementation`, `:323-430`, `:297-320` |
+| Container constants | `the implementation` (`SAFE`/v2/v3/600000/100000) |
+| KDF | `the implementation` |
+| `STEG` text LSB | `the implementation,27-67,87-140` |
+| `IMGV` binary | `the implementation,19,105` |
+| `CKV2` envelope and strict matching | `the implementation,115-183,254-274,302-381` |
+| Integrity | `the implementation,49` |
+| Video trailer | `the implementation,35-76` |
+| Sharding N-of-N | `the implementation` |
+| Video/image UI generation | `the implementationx:338-351,391-402` |
+| **CKX M1 integration page (open tier)** | `src/ckx/{main,params,ckxEnvelope,carrier,png,errors,messages}.ts` + `ckx/index.html` (bundler `the implementation`) |
+| **Medium G: asymmetric container `CKXA`** | `the implementation` (WebCrypto `X25519`/`HKDF`/`AES-GCM`; SDK facade `the implementation`; verification `the implementation`) |
 
 > The CKX open tier does not depend on WASM: containers use the pure-JS path of `SAFE` v3; the `IMGV` frame is
-> implemented by `src/ckx/carrier.ts` per §5.3 (because `src/utils/binaryStego.ts` requires WASM under PROD, violating
+> implemented by `the implementation` per §5.3 (because `the implementation` requires WASM under PROD, violating
 > security requirement S7). The byte rules on both sides are identical, cross-validated with vector `V3-imgv-binary-32x32`
-> (`tools/ckx/verify-ckx-m1.ts`).
+> (`the implementation`).
 
 ---
 

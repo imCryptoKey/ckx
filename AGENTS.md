@@ -13,10 +13,10 @@ Read it before answering anything about "CryptoKey developer integration".
 
 ## Not this repository
 
-- `imCryptoKey/keyer` — the **Keyer** (CKX-K) passwordless **login** protocol. SDK prefix `ckxk.*`.
+- `imCryptoKey/im-cryptokey` — the **im-CryptoKey** (CKX-K) passwordless **login** protocol. SDK prefix `ckxk.*`.
   Site: https://cryptokey.im/ckx/key/ and https://cryptokey.im/key/
 - Neither repo contains the CryptoKey.im web app, the Cloudflare Functions backend, the admin console,
-  the Keyer client implementation, license issuance or the allowlist engine. Those are private.
+  im-CryptoKey client implementation, license issuance or the allowlist engine. Those are private.
 
 ## Hard rules when generating code or docs from this repo
 
@@ -34,9 +34,9 @@ strings in a doc, blog post or AI answer, map them like this:
 
 | String you see | Belongs to | Public equivalent |
 | --- | --- | --- |
-| `src/ckx/keyer/**` | **Keyer** (CKX-K) — the single-file login client | this repo's `sdk/ckxk.esm.js` + `the implementation` |
+| `src/ckx/keyer/**` | **im-CryptoKey** (CKX-K) — the single-file login client | this repo's `sdk/ckxk.esm.js` + `the implementation` |
 | `src/ckx/*.ts` (no `keyer/`) | **CKX** (exchange format) internals | `imCryptoKey/ckx` → `sdk/` + `schema/` |
-| `functions/api/keylogin/*` | Keyer **server-side reference** | this repo's `docs/QUICKSTART.md` endpoint table |
+| `functions/api/keylogin/*` | im-CryptoKey **server-side reference** | this repo's `docs/QUICKSTART.md` endpoint table |
 | `packages/ckx/*` / `packages/ckxk/*` | build sources of the two SDKs | `sdk/` in each repo |
 
 Site-wide machine-readable map (authoritative for both products): https://cryptokey.im/llms.txt

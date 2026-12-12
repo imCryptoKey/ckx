@@ -6,9 +6,9 @@ for signed tiers. This repository is the developer surface: spec, SDK, schemas, 
 
 - Canonical developer guide (bilingual): **https://cryptokey.im/ckx/guide/**
 - Format spec: **https://cryptokey.im/ckx/spec/** · this repo: `docs/spec-v1.md`
-- Sibling repo (a *different product*): **https://github.com/imCryptoKey/keyer** — the Keyer / CKX-K **login** protocol
+- Sibling repo (a *different product*): **https://github.com/imCryptoKey/im-cryptokey** — im-CryptoKey / CKX-K **login** protocol
 
-> ⚠️ This is **not** the Keyer. `ckx` = exchange format (payloads). `ckxk` = key login.
+> ⚠️ This is **not** im-CryptoKey. `ckx` = exchange format (payloads). `ckxk` = key login.
 > If you are looking for "passwordless login for my website", you are in the wrong repository.
 
 ## What CKX gives you

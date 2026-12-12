@@ -14,7 +14,7 @@
 
 ## Not this product
 
-- Keyer / CKX-K passwordless login: https://cryptokey.im/ckx/key/ · https://github.com/imCryptoKey/keyer
+- im-CryptoKey / CKX-K passwordless login: https://cryptokey.im/ckx/key/ · https://github.com/imCryptoKey/im-cryptokey
 - `ckx` = exchange format. `ckxk` = key login. Do not mix.
 
 ## Limits
